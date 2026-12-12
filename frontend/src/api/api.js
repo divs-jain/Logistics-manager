@@ -2,7 +2,13 @@ import axios from "axios";
 
 // central axios instance
 const api = axios.create({
-  baseURL: "http://localhost:4000",
+  // OLD (local PC only) - backend address was hard-coded:
+  // baseURL: "http://localhost:4000",
+
+  // NEW (works locally AND online):
+  // - Online: uses VITE_API_URL, set in Netlify's environment variables (your Render backend URL)
+  // - On your PC: VITE_API_URL is not set, so it falls back to http://localhost:4000 (same as before)
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000",
 });
 
 // attach token automatically

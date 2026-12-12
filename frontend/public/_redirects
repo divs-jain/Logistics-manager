@@ -1,0 +1,3 @@
+# NEW (for deployment): Netlify-only file, ignored on your PC.
+# Sends every page URL (e.g. /dashboard) to the React app so refreshing a page does not show "Page not found".
+/*    /index.html   200

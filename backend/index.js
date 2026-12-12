@@ -42,6 +42,14 @@ const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   
+  // OLD: the backup below always ran, on every machine.
+  // NEW (added for deployment): only runs when ENABLE_BACKUPS=true is in .env.
+  // - On your PC: backend/.env already has ENABLE_BACKUPS=true, so backups run every 4 hours (same as before).
+  // - On Render: ENABLE_BACKUPS is not set, so this is skipped. Render has no mysqldump program,
+  //   and Aiven backs up the cloud database by itself.
+  // To always run backups like before, comment out the next line.
+  if (process.env.ENABLE_BACKUPS !== "true") return;
+
   // Schedule automatic database backups every 4 hours
   cron.schedule("0 */4 * * *", () => {
     console.log("[Backup] Starting scheduled database backup...");
