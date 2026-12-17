@@ -1,0 +1,11 @@
+{
+  // Files the Azure App Service extension must NOT upload when deploying the backend folder:
+  // - .env: your local passwords (Azure uses its own Environment variables instead)
+  // - backups: local database dumps
+  // - node_modules: Azure installs packages itself (SCM_DO_BUILD_DURING_DEPLOYMENT=true)
+  "appService.zipIgnorePattern": [
+    ".env",
+    "backups{,/**}",
+    "node_modules{,/**}"
+  ]
+}
